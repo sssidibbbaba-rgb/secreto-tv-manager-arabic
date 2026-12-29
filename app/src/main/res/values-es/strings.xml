@@ -1085,6 +1085,11 @@
     <string name="remote_ok">OK</string>
     <string name="remote_type_label">Escribir en la TV</string>
     <string name="remote_send">Enviar a la TV</string>
+    <string name="remote_volume_slider">Volumen de la TV</string>
+    <string name="remote_search_tv">Buscar en YouTube en la TV con estas palabras</string>
+    <string name="copy_search_failed">La TV no abrió la búsqueda. Lo que vio la app: %1$s</string>
+    <string name="remote_volume_unknown">Volumen de la TV, sin nivel informado</string>
+    <string name="copy_type_no_arabic">El cuadro de texto de la TV no acepta árabe. Escribe las palabras aquí y usa el botón de búsqueda.</string>
     <string name="remote_restart">Reiniciar</string>
     <string name="remote_cancel">Cancelar</string>
     <string name="remote_restarting">Reiniciando</string>
