@@ -1034,6 +1034,11 @@
     <string name="remote_ok">OK</string>
     <string name="remote_type_label">TV पर टाइप करें</string>
     <string name="remote_send">TV पर भेजें</string>
+    <string name="remote_volume_slider">टीवी की आवाज़</string>
+    <string name="remote_search_tv">इन शब्दों से टीवी पर YouTube खोजें</string>
+    <string name="copy_search_failed">टीवी ने खोज नहीं खोली। ऐप ने जो देखा: %1$s</string>
+    <string name="remote_volume_unknown">टीवी की आवाज़, स्तर नहीं बताया</string>
+    <string name="copy_type_no_arabic">टीवी का टेक्स्ट बॉक्स अरबी नहीं लेता। शब्द यहाँ लिखें और खोज बटन दबाएँ।</string>
     <string name="remote_restart">रीस्टार्ट करें</string>
     <string name="remote_cancel">रद्द करें</string>
     <string name="remote_restarting">रीस्टार्ट हो रहा है</string>
