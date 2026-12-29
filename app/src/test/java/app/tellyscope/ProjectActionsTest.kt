@@ -56,8 +56,10 @@ class ProjectActionsTest {
         val text = RuntimeEnvironment.getApplication().assets.open(Changelog.ASSET).bufferedReader().use { it.readText() }
         assertTrue(text.startsWith("# Secreto TV Manager changelog"))
         val releases = Changelog.parse(text)
-        assertEquals(listOf("1.1.0", "1.0.0"), releases.map { it.version })
-        assertEquals("in development", releases.first().date)
+        // The fork's own history: the local Arabic build on top, then 1.1.0 in development and 1.0.0.
+        assertEquals(listOf("1.1.0-arabic", "1.1.0", "1.0.0"), releases.map { it.version })
+        assertEquals("2026-12-29", releases.first().date)
+        assertEquals("in development", releases[1].date)
         assertEquals("2026-11-02", releases.last().date)
         assertFalse(text.contains("## 0.14.0"))
     }
