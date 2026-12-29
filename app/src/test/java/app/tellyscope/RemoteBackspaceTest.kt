@@ -78,6 +78,12 @@ class RemoteBackspaceTest {
         return took
     }
 
+    @Test fun theTvIsSelectedBeforeAKey() {
+        // Every key and every send goes to the selected TV; without one nothing reaches it at all.
+        assertEquals(listOf("tv"), vm.state.value.devices.map { it.id })
+        assertEquals("tv", vm.state.value.selectedId)
+    }
+
     @Test fun anEmptyBoxSendsNothing() {
         // On the TV, Delete in an empty box is Back: YouTube closes.
         assertFalse(press(RemoteKey.DEL))
