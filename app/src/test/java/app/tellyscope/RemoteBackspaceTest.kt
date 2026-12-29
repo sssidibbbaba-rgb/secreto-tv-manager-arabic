@@ -4,6 +4,7 @@ package app.tellyscope
 
 import androidx.lifecycle.viewModelScope
 import app.tellyscope.adb.RemoteKey
+import app.tellyscope.adb.TypeReport
 import app.tellyscope.data.Device
 import app.tellyscope.data.DeviceSource
 import app.tellyscope.data.DeviceState
@@ -42,6 +43,12 @@ private class TextBox : DeviceSource by FakeDeviceSource(FakeDeviceSource.Scenar
     override suspend fun type(deviceId: String, text: String): Boolean {
         sent += "type $text"
         return true
+    }
+
+    /** What the Remote screen asks the TV: recorded the same way, and answered as a TV that took it. */
+    override suspend fun typeReport(deviceId: String, text: String): TypeReport {
+        sent += "type $text"
+        return TypeReport(true)
     }
 
     override suspend fun press(deviceId: String, key: RemoteKey): Boolean {
