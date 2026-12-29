@@ -1136,6 +1136,11 @@
     <string name="remote_ok">OK</string>
     <string name="remote_type_label">Ввод текста на телевизоре</string>
     <string name="remote_send">Отправить на телевизор</string>
+    <string name="remote_volume_slider">Громкость телевизора</string>
+    <string name="remote_search_tv">Искать на YouTube на телевизоре по этим словам</string>
+    <string name="copy_search_failed">Телевизор не открыл поиск. Приложение увидело: %1$s</string>
+    <string name="remote_volume_unknown">Громкость телевизора, уровень неизвестен</string>
+    <string name="copy_type_no_arabic">Поле ввода на телевизоре не принимает арабский. Введите слова здесь и нажмите кнопку поиска.</string>
     <string name="remote_restart">Перезапустить</string>
     <string name="remote_cancel">Отмена</string>
     <string name="remote_restarting">Перезапуск</string>
