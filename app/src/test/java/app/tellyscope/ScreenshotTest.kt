@@ -1293,9 +1293,14 @@ class ScreenshotTest {
 
     @Test fun remoteKeysAreIconsWithSpokenNames() {
         compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(remoteState(), RemoteActions()) } }
-        listOf("OK", "Back", "Home", "Menu", "Mute or unmute", "Volume down", "Volume up").forEach {
+        listOf("OK", "Back", "Home", "Menu", "Mute or unmute").forEach {
             compose.onNodeWithContentDescription(it).assertExists()
         }
+        // The fork's tall slider down the right edge replaced the volume rocker: one spoken control,
+        // named after the TV's volume (with its level when the TV reports one).
+        compose.onNodeWithContentDescription("TV volume", substring = true).assertExists()
+        compose.onNodeWithContentDescription("Volume up").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Volume down").assertDoesNotExist()
         // Play/Pause went: the D-pad's centre pauses a video.
         compose.onNodeWithContentDescription("Play or pause").assertDoesNotExist()
         compose.onNodeWithText("OK").assertDoesNotExist()
@@ -1332,7 +1337,9 @@ class ScreenshotTest {
         val four = docked + listOf(Docked("org.jellyfin.androidtv", "Jellyfin"), Docked("com.spotify.tv.android", "Spotify"))
         compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(remoteState(apps = four), RemoteActions()) } }
         compose.onAllNodes(hasScrollAction()).assertCountEquals(0)
-        listOf("OK", "Volume up", "Jellyfin").forEach { compose.onNodeWithContentDescription(it).assertIsDisplayed() }
+        listOf("OK", "Jellyfin").forEach { compose.onNodeWithContentDescription(it).assertIsDisplayed() }
+        // The volume slider takes the rail down the right edge and stays on screen too.
+        compose.onNodeWithContentDescription("TV volume", substring = true).assertIsDisplayed()
         compose.onNodeWithContentDescription("Spotify").assertDoesNotExist()
     }
 
