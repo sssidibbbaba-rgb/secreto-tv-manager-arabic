@@ -12,6 +12,12 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Properties
 
+/**
+ * The releases endpoint only the GitHub build asks. It lives in this flavor's source set so the Play
+ * build's dex never names api.github.com (see checkPlayRelease*NoGitHubApi in app/build.gradle.kts).
+ */
+const val RELEASES_API = "https://api.github.com/repos/mohamedlalah/SecretoTVManager/releases/latest"
+
 private const val RELEASE_INTERVAL_MS = 30 * 60 * 1000L
 private const val ALPHA_INTERVAL_MS = 5 * 60 * 1000L
 
