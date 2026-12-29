@@ -172,6 +172,11 @@
     <string name="remote_ok">OK</string>
     <string name="remote_type_label">Saisir sur le téléviseur</string>
     <string name="remote_send">Envoyer au téléviseur</string>
+    <string name="remote_volume_slider">Volume du téléviseur</string>
+    <string name="remote_search_tv">Rechercher sur YouTube sur le téléviseur avec ces mots</string>
+    <string name="copy_search_failed">Le téléviseur n\'a pas ouvert la recherche. Ce que l\'app a vu : %1$s</string>
+    <string name="remote_volume_unknown">Volume du téléviseur, niveau non communiqué</string>
+    <string name="copy_type_no_arabic">Le champ de texte du téléviseur n\'accepte pas l\'arabe. Saisis les mots ici et utilise le bouton de recherche.</string>
     <string name="remote_restart">Redémarrer</string>
     <string name="remote_cancel">Annuler</string>
     <string name="remote_restarting">Redémarrage</string>
