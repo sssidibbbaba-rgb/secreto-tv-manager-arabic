@@ -61,6 +61,9 @@ class RemoteBackspaceTest {
         Dispatchers.setMain(dispatcher)
         vm = TellyscopeViewModel(tv, clock = { 0L })
         test.runCurrent()
+        // The one TV this test talks to: pick it the way the app does when the list comes back.
+        vm.select("tv")
+        test.runCurrent()
     }
 
     @After fun tearDown() {
