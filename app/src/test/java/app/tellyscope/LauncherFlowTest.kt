@@ -25,6 +25,7 @@ import app.tellyscope.ui.LauncherActions
 import app.tellyscope.ui.LauncherCard
 import app.tellyscope.ui.LauncherFlow
 import app.tellyscope.ui.LauncherScreen
+import app.tellyscope.ui.downloadable
 import app.tellyscope.ui.PLAY_STORE
 import app.tellyscope.ui.STORE_POLL_MS
 import app.tellyscope.ui.STORE_WAIT_MS
@@ -341,7 +342,10 @@ class LauncherScreenTest {
         assertEquals(listOf(PROJECTIVY), downloads)
         assertEquals(listOf(PROJECTIVY), installs)
         compose.onNodeWithText("FLauncher").performScrollTo().performClick()
-        compose.onNodeWithText(Copy.DOWNLOAD_DIRECTLY.text()).assertDoesNotExist()
+        // The fork downloads any launcher it holds a verified release for, not only the pinned one:
+        // FLauncher has one in launchers.json, so it offers the direct download as well as the Store.
+        assertTrue("FLauncher should have a verifiable release in this fork", downloadable(FLAUNCHER))
+        compose.onNodeWithText(Copy.DOWNLOAD_DIRECTLY.text()).assertExists()
         compose.onNodeWithText(Copy.GET_FROM_STORE.text()).assertExists()
     }
 
