@@ -51,6 +51,9 @@ jobs:
           GRADLE
 
       # build = assemble (debug + release) + unit tests + Android lint.
+      # Robolectric fetches its Android runtime from Maven at test time; a failed fetch
+      # ("Failed to fetch maven artifact org.robolectric:android-all-instrumented") is the
+      # runner's network, not the code: re-run the job before reading it as a failure.
       # This CI build never replaces the separately verified official signed APK.
       - name: Build, test and lint with compatible test JVMs
         run: >-
