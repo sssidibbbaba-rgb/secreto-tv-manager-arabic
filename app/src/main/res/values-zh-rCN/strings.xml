@@ -983,6 +983,11 @@
     <string name="remote_ok">确定</string>
     <string name="remote_type_label">在电视上输入</string>
     <string name="remote_send">发送到电视</string>
+    <string name="remote_volume_slider">电视音量</string>
+    <string name="remote_search_tv">用这些文字在电视上搜索 YouTube</string>
+    <string name="copy_search_failed">电视没有打开搜索。应用看到：%1$s</string>
+    <string name="remote_volume_unknown">电视音量，未报告音量级别</string>
+    <string name="copy_type_no_arabic">电视的文本框无法输入阿拉伯语。请在此输入文字并使用搜索按钮。</string>
     <string name="remote_restart">重启</string>
     <string name="remote_cancel">取消</string>
     <string name="remote_restarting">正在重启</string>
