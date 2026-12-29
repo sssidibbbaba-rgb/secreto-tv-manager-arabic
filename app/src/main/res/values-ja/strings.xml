@@ -983,6 +983,11 @@
     <string name="remote_ok">OK</string>
     <string name="remote_type_label">テレビに入力</string>
     <string name="remote_send">テレビに送信</string>
+    <string name="remote_volume_slider">テレビの音量</string>
+    <string name="remote_search_tv">この言葉でテレビのYouTubeを検索</string>
+    <string name="copy_search_failed">テレビで検索を開けませんでした。アプリが確認した内容: %1$s</string>
+    <string name="remote_volume_unknown">テレビの音量（レベルは不明）</string>
+    <string name="copy_type_no_arabic">テレビの入力欄はアラビア語に対応していません。ここに入力して検索ボタンを使ってください。</string>
     <string name="remote_restart">再起動</string>
     <string name="remote_cancel">キャンセル</string>
     <string name="remote_restarting">再起動中</string>
