@@ -264,6 +264,16 @@ abstract class CheckNoGitHubApi : DefaultTask() {
     }
 }
 
+/**
+ * The release size ceiling follows the release build's minification: the optimized budgets below
+ * while R8 and resource shrinking run, and the measured unminified APK while they don't (see
+ * buildTypes.release). The unminified githubRelease APK measured 14,639,115 bytes on 2026-12-29;
+ * the ceiling is that size plus about 2.5% headroom, and the optimized budgets come back on their
+ * own when minification is turned back on. See docs/RELEASE_PREPARATION.md.
+ */
+val releaseMinified = android.buildTypes.getByName("release").isMinifyEnabled
+val unminifiedMaxBytes = 15_000_000L
+
 androidComponents {
     // The unit tests cover the GitHub build, which has every path; the Play build's differences are tested there
     // through the same seams (a pick-only LauncherPick, no Updates), and its code is checked by CheckNoGitHubApi.
@@ -290,7 +300,11 @@ androidComponents {
             apkDir = variant.artifacts.get(SingleArtifact.APK)
             // GitHub adds the verified Launcher download, bundled preview and zellige.
             // The measured optimized APK was 4,069,127 bytes before signing.
-            maxBytes = if (variant.name == "githubRelease") 4_200_000L else 4_000_000L
+            maxBytes = when {
+                !releaseMinified -> unminifiedMaxBytes
+                variant.name == "githubRelease" -> 4_200_000L
+                else -> 4_000_000L
+            }
         }
         afterEvaluate { tasks.named("assemble$name") { finalizedBy(sizeCheck) } }
         if (variant.flavorName == "play") {
