@@ -121,10 +121,16 @@ class RemoteTest {
             .forEach { assertFalse(Remote.sendable(it), it) }
     }
 
-    @Test fun nonLatinWithoutTheHelperIsFalseAndRunsNothing() = runTest {
+    @Test fun nonLatinWithoutTheHelperOrTheKeyboardIsFalseAndOnlyProbesTheTv() = runTest {
         val sh = FakeShell()
-        assertFalse(Remote(sh).type("Привет"))
-        assertEquals(emptyList<String>(), sh.ran)
+        // The fork's rule, not upstream's: text past ASCII asks the TV, read-only, whether
+        // ADBKeyboard is installed, and a TV without it changes nothing.
+        assertFalse(Remote(sh).type("Привет"), "nothing typed it, so the send must not report success")
+        assertEquals(
+            listOf("ime list -s", "pm path com.android.adbkeyboard", "pm list packages com.android.adbkeyboard"),
+            sh.ran,
+            "without ADBKeyboard a non-Latin send may only read from the TV: no input text, key event, broadcast or ime change",
+        )
     }
 
     @Test fun typeRunsTheQuotedCommand() = runTest {
