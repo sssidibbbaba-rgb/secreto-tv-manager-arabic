@@ -1,0 +1,5 @@
+<resources>
+    <!-- Match the default Ocean Blue Compose theme, including system dark mode launches. -->
+    <color name="splash_background">#F5F9FF</color>
+    <color name="splash_icon_background">#071A46</color>
+</resources>
